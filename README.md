@@ -110,6 +110,14 @@ Not every pedal reaches step 6. That is fine — the documentation is the artifa
 
 ---
 
+## 📚 Documentation
+
+- [Simulation Guidelines](_docs/simulation.md)
+- [Layout Guidelines](_docs/enclosure_layout.md)
+- [Debugging Guide](_docs/debugging.md)
+
+---
+
 ## License
 
 Documentation, schematics, simulations, and notes in this repository are released under
