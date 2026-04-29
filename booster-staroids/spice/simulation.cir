@@ -1,0 +1,39 @@
+* Pharaoday Booster Staroids
+* Corrected divider-bias version
+
+.param VCC=9
+.param p=0.5
+.param RTOPVAL={max(1,100k*(1-p))}
+.param RBOTVAL={max(1,100k*p)}
+
+V1 VCC 0 DC {VCC}
+Vin IN 0 SINE(0 50m 440)
+
+* Input
+C1 IN BASE 100n
+
+* Bias network
+R1 VCC BASE 1Meg
+R2 BASE 0 82k
+
+* Transistor stage
+Q1 COL BASE EMI Q2N5088
+R3 VCC COL 47k
+R4 EMI 0 680
+
+* Output
+C2 COL OUT_PRE 100n
+R5 OUT_PRE WIPER {RTOPVAL}
+R6 WIPER 0 {RBOTVAL}
+RLOAD WIPER 0 1Meg
+
+.model Q2N5088 NPN (IS=1E-14 BF=400 NF=1 VAF=100 IKF=0.3 ISE=1E-13 NE=1.5 BR=5 NR=1 VAR=20 IKR=0.1 ISC=1E-13 NC=2 RB=100 IRB=0.1 RBM=10 RE=1 RC=1 CJE=10p TF=0.5n CJC=5p TR=50n)
+
+.op
+.tran 0 50m 0 5u
+
+.meas tran VBASE_END FIND V(BASE) AT=50m
+.meas tran VEMI_END FIND V(EMI) AT=50m
+.meas tran VCOL_END FIND V(COL) AT=50m
+
+.end

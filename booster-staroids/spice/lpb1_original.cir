@@ -1,0 +1,18 @@
+* pharaoday-pedals/booster-staroids/spice/lpb1_original.asc
+V1 VCC 0 9
+R1 VCC N004 1Meg
+R2 N004 0 470k
+R3 VCC N001 10K
+R4 N005 0 390
+Q1 N001 N004 N005 0 NPN
+C1 N004 N003 100n
+C2 N002 N001 100n
+Vin N003 0 SINE(0 50m 440)
+Rload N002 0 1Meg
+.model NPN NPN
+.model PNP PNP
+.lib /{Path/To/Your/Home}/Library/Application Support/LTspice/lib/cmp/standard.bjt
+.model 2N5088 NPN(Is=1e-14 Bf=400 Rb=10 Rc=1 Re=0.1 Cje=4p Cjc=2p Tf=0.5n)
+.tran 10m
+.backanno
+.end
